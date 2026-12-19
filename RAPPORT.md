@@ -138,6 +138,6 @@ L’ajout d’une tour suit le même principe : créer une sous-classe de `Tower
 
 ## 10. Conclusion
 
-Ce Tower Defense m’a permis d’appliquer les notions du cours PO3T dans un programme concret. L’héritage et le polymorphisme simplifient la gestion des différents types de tours et d’ennemis. Strategy permet de modifier le ciblage pendant la partie, tandis que Factory regroupe la création des objets. La séparation entre logique de jeu et interface rend le projet plus facile à comprendre et à faire évoluer.
+Ce Tower Defense m’a permis d’appliquer les notions du cours dans un programme concret. L’héritage et le polymorphisme simplifient la gestion des différents types de tours et d’ennemis. Strategy permet de modifier le ciblage pendant la partie, tandis que Factory regroupe la création des objets. La séparation entre logique de jeu et interface rend le projet plus facile à comprendre et à faire évoluer.
 
-Le projet pourrait encore être amélioré en déplaçant les actions de la fenêtre vers des commandes du ViewModel et en simplifiant l’ajout de nouvelles stratégies. L’architecture actuelle privilégie cependant des classes et des méthodes compréhensibles avec la matière du cours.
+Le projet pourrait encore être amélioré en déplaçant les actions de la fenêtre vers des commandes du ViewModel et en simplifiant l’ajout de nouvelles stratégies.

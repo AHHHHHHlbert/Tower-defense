@@ -1,0 +1,31 @@
+@startuml
+actor Joueur
+participant MainWindow
+participant Game
+participant TowerFactory
+participant MainWindowViewModel
+
+Joueur -> MainWindow : Clique sur une case
+MainWindow -> Game : FindTower(x, y)
+Game --> MainWindow : tour ou null
+alt Aucune tour sur la case
+  MainWindow -> Game : Build(type, x, y)
+  alt Case constructible et partie non terminee
+    Game -> TowerFactory : Create(type, x, y)
+    TowerFactory --> Game : nouvelle tour
+    alt Or suffisant
+      Game -> Game : Retirer le prix et ajouter la tour
+      Game --> MainWindow : true
+    else Or insuffisant
+      Game --> MainWindow : false
+    end
+  else Case interdite
+    Game --> MainWindow : false
+  end
+else Tour deja presente
+  MainWindow -> MainWindow : Afficher son niveau
+end
+MainWindow -> MainWindowViewModel : Message = resultat
+MainWindow -> MainWindowViewModel : Refresh()
+MainWindow -> MainWindow : Draw()
+@enduml

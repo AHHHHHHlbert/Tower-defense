@@ -1,0 +1,22 @@
+@startuml
+start
+:Choisir un type de tour;
+:Cliquer sur une case;
+if (Partie terminee ?) then (oui)
+  :Refuser la construction;
+else (non)
+  if (Case constructible et libre ?) then (oui)
+    :Creer une tour avec TowerFactory;
+    if (Or suffisant ?) then (oui)
+      :Retirer le prix;
+      :Ajouter la tour a la partie;
+      :Actualiser l'affichage;
+    else (non)
+      :Afficher un refus;
+    endif
+  else (non)
+    :Afficher un refus;
+  endif
+endif
+stop
+@enduml

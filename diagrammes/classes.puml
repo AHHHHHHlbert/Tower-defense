@@ -1,0 +1,129 @@
+@startuml
+skinparam classAttributeIconSize 0
+hide empty members
+left to right direction
+
+package "Modele" {
+  class Game {
+    +Gold : int
+    +BaseHealth : int
+    +Score : int
+    +State : string
+    +Build(type, x, y) : bool
+    +Upgrade(x, y) : bool
+    +Sell(x, y) : bool
+    +StartWave() : bool
+    +Update(seconds) : void
+  }
+  class GameMap {
+    +Width : int
+    +Height : int
+    +CanBuild(x, y) : bool
+  }
+  class MapPosition {
+    +X : int
+    +Y : int
+  }
+  class WaveManager {
+    +CurrentWave : int
+    +StartNext() : bool
+    +Update(seconds, enemies) : void
+  }
+  class ScoreManager {
+    +Load() : List<int>
+    +Save(score) : void
+  }
+  abstract class Tower {
+    +Level : int
+    +UpgradeCost : int
+    +Strategy : ITargetStrategy
+    +Update(seconds, enemies, map) : void
+    #Attack(target, nearby, map) : void
+  }
+  class BasicTower
+  class SplashTower
+  class SlowTower
+  abstract class Enemy {
+    +Health : double
+    +Progress : double
+    +TakeDamage(damage) : void
+    +Slow(seconds) : void
+  }
+  class FastEnemy
+  class TankEnemy
+  class FlyingEnemy
+  class BossEnemy
+  interface ITargetStrategy {
+    +Select(enemies, x, y, map) : Enemy
+  }
+  class ClosestStrategy
+  class WeakestStrategy
+  class AdvancedStrategy
+  interface ITowerCreator {
+    +Name : string
+    +Create(x, y) : Tower
+  }
+  interface IEnemyCreator {
+    +Name : string
+    +Create() : Enemy
+  }
+  class TowerFactory {
+    +Register(creator) : void
+    +Create(name, x, y) : Tower
+  }
+  class EnemyFactory {
+    +Register(creator) : void
+    +Create(name) : Enemy
+  }
+  class BasicTowerCreator
+  class SplashTowerCreator
+  class SlowTowerCreator
+  class FastEnemyCreator
+  class TankEnemyCreator
+  class FlyingEnemyCreator
+  class BossEnemyCreator
+}
+package "Interface" {
+  class MainWindow {
+    -RestartClicked(sender, e) : void
+    -TimerTick(sender, e) : void
+    -Draw() : void
+  }
+  class MainWindowViewModel {
+    +GoldText : string
+    +Message : string
+    +Refresh() : void
+  }
+}
+Game *-- "0..*" Tower : tours
+Game *-- "0..*" Enemy : ennemis
+Game --> GameMap
+Game --> WaveManager
+Game --> TowerFactory
+GameMap *-- "0..*" MapPosition : chemin
+WaveManager --> EnemyFactory
+Tower <|-- BasicTower
+Tower <|-- SplashTower
+Tower <|-- SlowTower
+Enemy <|-- FastEnemy
+Enemy <|-- TankEnemy
+Enemy <|-- FlyingEnemy
+Enemy <|-- BossEnemy
+Tower --> ITargetStrategy
+ITargetStrategy <|.. ClosestStrategy
+ITargetStrategy <|.. WeakestStrategy
+ITargetStrategy <|.. AdvancedStrategy
+TowerFactory o-- "0..*" ITowerCreator
+EnemyFactory o-- "0..*" IEnemyCreator
+ITowerCreator <|.. BasicTowerCreator
+ITowerCreator <|.. SplashTowerCreator
+ITowerCreator <|.. SlowTowerCreator
+IEnemyCreator <|.. FastEnemyCreator
+IEnemyCreator <|.. TankEnemyCreator
+IEnemyCreator <|.. FlyingEnemyCreator
+IEnemyCreator <|.. BossEnemyCreator
+MainWindow --> MainWindowViewModel
+MainWindow --> Game
+MainWindow --> ScoreManager
+MainWindowViewModel --> Game
+@enduml

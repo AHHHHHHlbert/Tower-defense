@@ -1,0 +1,12 @@
+# vague;type;quantité
+1;fast;5
+2;fast;7
+2;tank;2
+3;fast;7
+3;flying;4
+3;boss;1
+4;tank;5
+4;flying;7
+5;fast;10
+5;tank;6
+5;boss;2

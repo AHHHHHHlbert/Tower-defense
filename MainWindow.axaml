@@ -1,0 +1,30 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:TowerDefense.ViewModels" x:Class="TowerDefense.MainWindow"
+        x:DataType="vm:MainWindowViewModel" Title="Tower Defense" Width="900" Height="650">
+  <StackPanel Margin="15" Spacing="10">
+    <TextBlock Text="Tower Defense" FontSize="24" FontWeight="Bold"/>
+    <StackPanel Orientation="Horizontal" Spacing="15">
+      <TextBlock Text="{Binding GoldText}"/><TextBlock Text="{Binding HealthText}"/>
+      <TextBlock Text="{Binding WaveText}"/><TextBlock Text="{Binding ScoreText}"/>
+    </StackPanel>
+    <StackPanel Orientation="Horizontal" Spacing="10">
+      <Button Content="Lancer une vague" Click="StartWaveClicked"/>
+      <ComboBox x:Name="TowerChoice" Width="145"/>
+      <Button Content="Améliorer" Click="UpgradeClicked"/>
+      <Button Content="Revendre" Click="SellClicked"/>
+      <Button Content="Recommencer" Click="RestartClicked"/>
+    </StackPanel>
+    <StackPanel Orientation="Horizontal" Spacing="10">
+      <TextBlock Text="Ciblage :" VerticalAlignment="Center"/>
+      <ComboBox x:Name="StrategyChoice" Width="150" SelectedIndex="0" SelectionChanged="StrategyChanged">
+        <ComboBoxItem Content="Plus proche" Tag="closest"/>
+        <ComboBoxItem Content="Plus faible" Tag="weakest"/>
+        <ComboBoxItem Content="Plus avancé" Tag="advanced"/>
+      </ComboBox>
+      <TextBlock Text="{Binding StateText}" VerticalAlignment="Center"/>
+    </StackPanel>
+    <TextBlock Text="{Binding Message}" TextWrapping="Wrap"/>
+    <Canvas x:Name="Board" Width="576" Height="384" HorizontalAlignment="Left" Background="LightGray" PointerPressed="BoardPressed"/>
+    <TextBlock x:Name="BestScores"/>
+  </StackPanel>
+</Window>
